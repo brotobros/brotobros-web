@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-void: #050308;
+  --color-night: #0c0914;
+  --color-dusk: #161125;
+  --color-violet: #7b2ff7;
+  --color-orchid: #b026e8;
+  --color-magenta: #f2389c;
+  --color-aurora: #2ee6d6;
+  --color-mist: #b9b3c9;
+  --color-snow: #f5f3fa;
+
+  --text-display: clamp(3.4rem, 11vw, 10.5rem);
+  --text-display--line-height: 0.88;
+  --text-display--letter-spacing: -0.05em;
+
+  --text-page: clamp(2.9rem, 7.6vw, 7.25rem);
+  --text-page--line-height: 0.95;
+  --text-page--letter-spacing: -0.045em;
+
+  --text-h2: clamp(2.4rem, 5.4vw, 4.75rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.035em;
+
+  --text-h3: clamp(1.45rem, 2.2vw, 2rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.02em;
+
+  --text-lead: clamp(1.05rem, 1.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 45s) linear infinite reverse;
+  --animate-caret: caret 1.1s steps(1, end) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-comfortaa), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility container-x {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Aligns a full-bleed scroller's first/last item with .container-x content. */
+@utility pl-gutter {
+  padding-left: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 88rem) / 2 + clamp(1.25rem, 4vw, 3rem)));
+}
+
+@utility pr-gutter {
+  padding-right: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 88rem) / 2 + clamp(1.25rem, 4vw, 3rem)));
+}
+
+@utility bg-brand {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-violet) 0%,
+    var(--color-orchid) 55%,
+    var(--color-magenta) 100%
+  );
+}
+
+@utility text-brand {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-violet) 0%,
+    var(--color-orchid) 50%,
+    var(--color-magenta) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@utility glass {
+  background-color: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-void font-sans text-mist antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-snow;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-magenta);
+    color: var(--color-snow);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-aurora);
+    outline-offset: 3px;
+  }
+}
+
+/* Hero content is hidden until GSAP reveals it (JS only, motion allowed). */
+.js [data-hero-reveal] {
+  visibility: hidden;
+}
+
+/* Preloader is skipped for repeat visits in a session and for reduced motion. */
+html[data-intro="seen"] [data-preloader] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-hero-reveal] {
+    visibility: visible;
+  }
+  [data-preloader] {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

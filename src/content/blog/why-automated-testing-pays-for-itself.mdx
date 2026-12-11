@@ -1,0 +1,34 @@
+Every release carries the same question: did we break something? Without automated tests, the only way to answer it is to click through the product by hand — and as the product grows, that takes longer every time.
+
+## The hidden cost of manual testing
+
+Manual checks are slow, easy to skip under deadline pressure, and inconsistent from one person to the next. Bugs that slip through reach your customers, and fixing a problem in production costs far more than catching it before release — in support time, lost sales and trust.
+
+## What automated tests catch
+
+- **Regressions** — features that used to work and quietly stopped.
+- **Broken journeys** — sign-up, checkout or booking failing on one browser or screen size.
+- **API changes** — a backend update that breaks the app depending on it.
+- **Edge cases** — empty states, long inputs and error responses nobody remembers to try.
+
+## A sensible mix of tests
+
+Not every test needs to drive a browser. A healthy suite has:
+
+1. **Unit tests** for business logic — fast and cheap, so write plenty.
+2. **Integration tests** for APIs and databases working together.
+3. **End-to-end tests** for the handful of journeys that make you money.
+
+## Where to start
+
+Begin with the flows that would hurt most if they broke. For most products that's signing up, logging in and paying. Automate those first, run them on every change, and add a test whenever you fix a bug so it can't come back.
+
+## Make it part of the pipeline
+
+Tests only help if they run. Wire them into your CI pipeline so every change is checked before it ships, and make failures easy to read. A short, reliable suite that runs every time beats a large one nobody trusts.
+
+## The payoff
+
+With good coverage you release more often, spend less time on manual QA, and launch with confidence — and the tests keep paying back with every release.
+
+Want help setting up automated tests for your product? [See our automation testing service](/services#automation-testing).
