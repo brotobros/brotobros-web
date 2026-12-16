@@ -7,20 +7,42 @@ export const site = {
   name: "Brotobros",
   url: "https://www.brotobros.com",
   tagline: "We code the future",
-  title: "Brotobros | Web & Mobile App Development Company",
+  title: "Web & App Development Company in Dubai & Kochi | Brotobros",
   description:
-    "Brotobros is a remote-first software studio building websites, mobile apps, automated testing and AI solutions that fit your budget without compromising on quality.",
+    "Brotobros is a software studio in Dubai and Kochi building websites, mobile apps, automated testing and AI solutions that fit your budget without compromising on quality.",
   email: "info@brotobros.com",
-  phone: { display: "+91 79942 10973", href: "tel:+917994210973" },
-  whatsapp: {
-    display: "+91 95626 34663",
-    href: "https://wa.me/919562634663?text=Hi%2C%20I%20would%20like%20to%20know%20more%20about%20your%20website%20pricing%20and%20details.",
-  },
-  location: "Remote-first. Building from anywhere, delivering everywhere.",
+  location: "Dubai, UAE and Kochi, Kerala",
   youtube: "https://www.youtube.com/@Brotobros-yt",
 } as const;
 
-export type SocialKey = "instagram" | "linkedin" | "x" | "facebook" | "youtube" | "threads" | "whatsapp";
+/* ───────────────────────── Offices & numbers ───────────────────────── */
+
+export type Office = {
+  city: string;
+  /** Emirate or state, shown after the city. */
+  region: string;
+  countryCode: "AE" | "IN";
+  phone: {
+    display: string;
+    /** Digits with country code, no plus — used for tel: and wa.me links. */
+    digits: string;
+  };
+};
+
+/** Both numbers take calls and WhatsApp. Order sets the order everywhere on the site. */
+export const offices: Office[] = [
+  { city: "Dubai", region: "UAE", countryCode: "AE", phone: { display: "+971 58 136 1438", digits: "971581361438" } },
+  { city: "Kochi", region: "Kerala", countryCode: "IN", phone: { display: "+91 85929 59403", digits: "918592959403" } },
+];
+
+const whatsappGreeting = "Hi, I would like to know more about your website pricing and details.";
+
+export const telHref = (office: Office) => `tel:+${office.phone.digits}`;
+export const whatsappHref = (office: Office) =>
+  `https://wa.me/${office.phone.digits}?text=${encodeURIComponent(whatsappGreeting)}`;
+export const officeLabel = (office: Office) => `${office.city}, ${office.region}`;
+
+export type SocialKey = "instagram" | "linkedin" | "x" | "facebook" | "youtube" | "threads";
 
 export const socials: { key: SocialKey; label: string; href: string }[] = [
   { key: "instagram", label: "Instagram", href: "https://www.instagram.com/brotobros_/" },
@@ -29,7 +51,6 @@ export const socials: { key: SocialKey; label: string; href: string }[] = [
   { key: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61578968018741" },
   { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@Brotobros-yt" },
   { key: "threads", label: "Threads", href: "https://www.threads.com/@brotobros_" },
-  { key: "whatsapp", label: "WhatsApp", href: site.whatsapp.href },
 ];
 
 /* ───────────────────────── Navigation ───────────────────────── */
@@ -52,7 +73,7 @@ export const companyNav = [
 export const heroPromises = [
   { icon: "code", label: "Full-stack under one roof" },
   { icon: "wallet", label: "Quotes that fit your budget" },
-  { icon: "globe", label: "Remote-first, worldwide" },
+  { icon: "globe", label: "Dubai and Kochi, working worldwide" },
   { icon: "support", label: "Support after launch" },
 ] as const;
 
@@ -417,7 +438,7 @@ export const faqs = [
   },
   {
     title: "Do you work with clients in other countries?",
-    body: "We're remote-first and work with clients wherever they are, scheduling calls around your time zone.",
+    body: "Yes. We're based in Dubai and Kochi and work with clients wherever they are, scheduling calls around your time zone.",
   },
   {
     title: "What happens after launch?",

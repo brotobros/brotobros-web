@@ -1,0 +1,68 @@
+Before you build a mobile app, you have to decide how to build it. The choice affects your budget, your timeline and how the app feels in people's hands. There are three main routes: native apps, cross-platform apps and progressive web apps. Here's how they differ and how to pick.
+
+## The three options
+
+### Native apps
+
+A native app is built separately for each platform with that platform's own tools: Swift and SwiftUI for iPhone and iPad, Kotlin and Jetpack Compose for Android. You get two codebases, each written specifically for its operating system.
+
+### Cross-platform apps
+
+A cross-platform app is written once and runs on both iOS and Android. The two most popular frameworks are **Flutter**, which uses the Dart language and draws its own interface, and **React Native**, which uses JavaScript or TypeScript and renders native interface components. Most of the code is shared, with platform-specific code added where needed.
+
+### Progressive web apps (PWAs)
+
+A PWA is a website that can be installed on the home screen, work offline and, on supported devices, send notifications. There's nothing to submit to an app store. The catch is that it has more limited access to device features, and support differs between Android and iOS.
+
+## How they compare
+
+### Cost and time
+
+Cross-platform usually wins. One codebase means one team, one set of features to build and one set of bugs to fix, which typically brings both the first release and later updates in sooner and for less. Native means building and maintaining two apps.
+
+### Performance
+
+For most business apps — bookings, ordering, dashboards, content, chat — a well-built Flutter or React Native app is smooth and fast. Native has the edge for very demanding work: advanced 3D, heavy real-time graphics, complex audio or video processing.
+
+### Device features
+
+Camera, location, push notifications, biometrics and payments are all available in native and cross-platform apps. Native apps get access to new operating-system features first. Cross-platform frameworks reach them through plugins, which occasionally lag behind or need custom native code.
+
+### Look and feel
+
+Native apps follow each platform's design conventions automatically. Cross-platform apps can match them closely, or use one consistent design across both platforms — often what brands want anyway.
+
+### Maintenance and your team
+
+With one codebase, every fix and feature lands on both platforms at once. If your team already works with React on the web, React Native lets them share knowledge and some logic between your website and app.
+
+## Which should you choose?
+
+**Choose cross-platform (Flutter or React Native) if:**
+
+- You need iOS and Android at launch.
+- Budget and time to market matter.
+- The app is a typical business app: accounts, forms, lists, payments, maps, notifications.
+
+**Choose native if:**
+
+- Performance or graphics are central to the product.
+- You depend on the newest operating-system features from day one.
+- You're building for one platform only and want the most polished result there.
+
+**Consider a PWA if:**
+
+- You want to test an idea quickly without app store approval.
+- Your users mainly need content and simple interactions.
+- Being in the app stores isn't important yet.
+
+## Before you start building
+
+Whatever route you choose, a few decisions save money later:
+
+1. **Define the MVP.** List the features that must exist at launch and the ones that can wait.
+2. **Plan the backend.** Most apps need accounts, a database and an admin panel. Budget for them.
+3. **Allow time for the stores.** App Store and Google Play reviews add time to every release, and each store needs a developer account.
+4. **Automate testing early.** Tests catch broken releases before your users do. Read [why automated testing pays for itself](/blog/why-automated-testing-pays-for-itself).
+
+We build mobile apps with Flutter, React Native, Kotlin and Swift, so we'll recommend the approach that fits your product rather than the one we prefer. See our [mobile app development service](/services#mobile-app-development), or [tell us about your app idea](/contact).

@@ -1,18 +1,11 @@
-import { Globe2, Mail, Phone, type LucideIcon } from "lucide-react";
-import type { IconType } from "react-icons";
+import { Mail, MapPin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { SocialLinks } from "@/components/ui/SocialIcon";
-import { contact, site } from "@/lib/site";
+import { contact, officeLabel, offices, site, telHref, whatsappHref } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
 
-type Channel = { icon: LucideIcon | IconType; label: string; value: string; href?: string; external?: boolean };
-
-const channels: Channel[] = [
-  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-  { icon: Phone, label: "Call", value: site.phone.display, href: site.phone.href },
-  { icon: FaWhatsapp, label: "WhatsApp", value: site.whatsapp.display, href: site.whatsapp.href, external: true },
-  { icon: Globe2, label: "Where we work", value: site.location },
-];
+const iconClass =
+  "grid size-11 shrink-0 place-items-center rounded-full border border-white/12 bg-white/4 text-snow transition-colors duration-300";
 
 export function Contact() {
   return (
@@ -32,34 +25,44 @@ export function Contact() {
           <p className="mt-4 max-w-md leading-relaxed">{contact.body}</p>
 
           <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
-            {channels.map(({ icon: Icon, label, value, href, external }) => {
-              const content = (
-                <>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/12 bg-white/4 text-snow transition-colors duration-300 group-hover:border-transparent group-hover:bg-brand">
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs text-mist/80">{label}</span>
-                    <span className="block text-snow">{value}</span>
-                  </span>
-                </>
-              );
-              return (
-                <li key={label}>
-                  {href ? (
-                    <a
-                      href={href}
-                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-center gap-4 py-4"
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div className="flex items-center gap-4 py-4">{content}</div>
-                  )}
-                </li>
-              );
-            })}
+            <li>
+              <a href={`mailto:${site.email}`} className="group flex items-center gap-4 py-4">
+                <span className={`${iconClass} group-hover:border-transparent group-hover:bg-brand`}>
+                  <Mail className="size-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs text-mist/80">Email</span>
+                  <span className="block text-snow">{site.email}</span>
+                </span>
+              </a>
+            </li>
+            {offices.map((office) => (
+              <li key={office.phone.digits} className="flex items-center gap-4 py-4">
+                <span className={iconClass}>
+                  <MapPin className="size-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs text-mist/80">{officeLabel(office)}</span>
+                  <a
+                    href={telHref(office)}
+                    className="block text-snow underline decoration-transparent underline-offset-4 transition-colors hover:decoration-magenta"
+                  >
+                    {office.phone.display}
+                    <span className="sr-only"> (call)</span>
+                  </a>
+                </span>
+                <a
+                  href={whatsappHref(office)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-[#25d366] px-4 py-2 text-sm font-medium text-void transition-transform hover:-translate-y-0.5"
+                >
+                  <FaWhatsapp className="size-4" aria-hidden="true" />
+                  WhatsApp
+                  <span className="sr-only"> {officeLabel(office)} (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
           </ul>
 
           <h3 className="mt-10 font-sans text-sm font-medium text-snow">Not sure where to start?</h3>

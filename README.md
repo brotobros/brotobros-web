@@ -40,6 +40,7 @@ All three are required; there are no hard-coded fallbacks. If any is missing, fo
 ## Editing content
 
 - **Copy, links, projects, services, FAQ, values, careers perks and open roles** → `src/lib/site.ts`
+- **Phone numbers and offices** → `offices` in `src/lib/site.ts`. Each number is used for calls and WhatsApp; every WhatsApp button opens a small menu listing all of them (`WhatsAppPicker`)
 - **Open a role** → add it to `openRoles` in `site.ts`; it appears on `/careers` and in the application form's role list
 - **Blog post** → add `my-post.mdx` in `src/content/blog/`, its metadata in `posts.ts`, and its loader in `index.ts`
 - **Projects** → add an entry to `projects` in `src/lib/site.ts`; its page at `/works/<slug>`, sitemap entry and 404 check follow automatically. Screenshots go in `public/work/` and are listed in `shots` (the first is the cover, with its width and height)
@@ -68,7 +69,7 @@ Elsewhere:
 
 | Component | Used in |
 | --- | --- |
-| FlexCarousel | Home "What we've done" — bendy WebGL carousel of project screenshots |
+| FlexCarousel | Home "From the blog" — bendy WebGL carousel of post covers; a click opens the post |
 | ScrollReveal | Intro statement (blur-in words on scroll) |
 | ScrollVelocity | Kinetic text band under the intro |
 | SpotlightCard | Service bento, values, careers perks, blog cards |
@@ -78,6 +79,14 @@ Elsewhere:
 | Magnet | Primary "Build your project" buttons |
 
 Local edits to the vendored files are listed in `src/components/reactbits/README.md`.
+
+## Home page sections
+
+Hero → Intro → kinetic band → **What we've done** (pinned on desktop: scrolling moves the project cards sideways; a swipeable row on phones; cards open `/works/<slug>`) → Services → Toolkit → Who we are → **Where we work** (Dubai and Kochi, with links into services and projects) → Process → **From the blog** (FlexCarousel of post covers) → contact banner.
+
+## Blog
+
+Posts are MDX files in `src/content/blog/`. To publish one: add the `.mdx`, an entry in `posts.ts` (newest first) and its loader in `index.ts`. Each post needs a 1600×1000 cover in `public/images/blog/`; it's used by the Home carousel and as the link-preview image. The post page, sitemap entry, 404 check and BlogPosting data follow automatically.
 
 ## Page transitions
 

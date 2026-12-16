@@ -9,7 +9,7 @@ import { PageTransitionProvider } from "@/components/providers/PageTransition";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScroll";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { INTRO_STORAGE_KEY } from "@/lib/constants";
-import { site, socials } from "@/lib/site";
+import { offices, site, socials } from "@/lib/site";
 import "./globals.css";
 
 // Self-hosted variable fonts (SIL OFL) — no build-time dependency on Google Fonts.
@@ -45,6 +45,11 @@ export const metadata: Metadata = {
   applicationName: site.name,
   keywords: [
     "software development company",
+    "web development company Dubai",
+    "app development company Dubai",
+    "web development company Kochi",
+    "mobile app development Kerala",
+    "website development UAE",
     "web development",
     "mobile app development",
     "Next.js development",
@@ -99,9 +104,20 @@ const organization = {
   logo: `${site.url}/brand/brotobros-icon-512.png`,
   image: `${site.url}/opengraph-image`,
   email: site.email,
-  telephone: site.phone.href.replace("tel:", ""),
+  telephone: `+${offices[0].phone.digits}`,
+  address: offices.map((office) => ({
+    "@type": "PostalAddress",
+    addressLocality: office.city,
+    addressRegion: office.countryCode === "IN" ? office.region : office.city,
+    addressCountry: office.countryCode,
+  })),
+  contactPoint: offices.map((office) => ({
+    "@type": "ContactPoint",
+    telephone: `+${office.phone.digits}`,
+    contactType: "customer service",
+  })),
   areaServed: "Worldwide",
-  sameAs: socials.filter((s) => s.key !== "whatsapp").map((s) => s.href),
+  sameAs: socials.map((s) => s.href),
   knowsAbout: [
     "Full-stack development",
     "Mobile app development",

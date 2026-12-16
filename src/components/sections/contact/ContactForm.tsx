@@ -3,7 +3,8 @@
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { sendContact, type ContactResult } from "@/app/actions/contact";
 import { Field, FormStatus, Honeypot, inputClass, SubmitButton } from "@/components/shared/FormParts";
-import { serviceOptions, site } from "@/lib/site";
+import { WhatsAppPicker } from "@/components/ui/WhatsAppPicker";
+import { serviceOptions } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { contactSchema, fieldErrorsFrom, readContactForm, type ContactField } from "@/lib/validation";
 
@@ -115,17 +116,12 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-5 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <SubmitButton pending={pending} label="Send project details" pendingLabel="Sending…" />
-        <p className="text-sm text-mist/80">
+        <div className="text-sm text-mist/80">
           Prefer chat?{" "}
-          <a
-            href={site.whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-snow underline decoration-white/30 underline-offset-4 hover:decoration-magenta"
-          >
+          <WhatsAppPicker className="text-snow underline decoration-white/30 underline-offset-4 hover:decoration-magenta">
             Message us on WhatsApp
-          </a>
-        </p>
+          </WhatsAppPicker>
+        </div>
       </div>
 
       <FormStatus id="contact-status" result={result} />

@@ -1,0 +1,71 @@
+In the UAE, a website often needs to work in both English and Arabic. Doing that well is more than running the copy through a translation tool. Arabic reads right to left, uses its own typography and needs its own search setup. Get these right from the start and the Arabic site feels native rather than mirrored.
+
+## Plan the structure first
+
+### Give each language its own URL
+
+Use a separate address for each language, such as `/en/services` and `/ar/services`. Don't swap the text on the same URL with a toggle that remembers a cookie. Separate URLs let search engines index both versions, let people share the right link, and make analytics far easier to read.
+
+### Tell browsers and search engines which is which
+
+- Set the language and direction on the page: `<html lang="ar" dir="rtl">` for Arabic and `<html lang="en" dir="ltr">` for English.
+- Add **hreflang** links so search engines know the two pages are translations of each other, plus an `x-default` for visitors whose language doesn't match.
+- List both versions in your XML sitemap.
+
+### Make switching languages easy
+
+Put a clear language switcher in the header that takes visitors to the **same page** in the other language, not back to the home page.
+
+## Design for right-to-left
+
+### Mirror the layout, not everything
+
+In Arabic the whole layout flips: navigation starts on the right, text aligns right and sidebars swap sides. Some things should not flip:
+
+- Logos and brand marks.
+- Images and photos, unless they show direction that matters.
+- Phone numbers, email addresses and code.
+- Media controls such as play buttons.
+
+Icons that point somewhere — arrows, "next" chevrons, back buttons — should flip to match the reading direction.
+
+### Use logical CSS, not left and right
+
+Write spacing and position with **logical properties** — `margin-inline-start` instead of `margin-left`, `padding-inline-end` instead of `padding-right`. The browser then applies them correctly in both directions. In Tailwind CSS that means utilities like `ms-4`, `pe-6`, `start-0` and `text-start`, plus the `rtl:` variant for the few cases that need special handling.
+
+Building this way from day one is much cheaper than retrofitting an English-only site later.
+
+## Get the typography right
+
+- **Choose a proper Arabic typeface.** Pair your English font with an Arabic one designed to sit alongside it, such as IBM Plex Sans Arabic or Noto Sans Arabic.
+- **Give lines more room.** Arabic letterforms have taller ascenders and descenders, so increase line height slightly.
+- **Never add letter spacing to Arabic.** The script is connected; extra spacing breaks the letter joins and makes text hard to read.
+- **Watch font sizes.** Arabic often looks smaller than Latin text at the same size, so adjust it per language rather than reusing one value.
+- **Pick one style of numerals.** Decide whether to use Western (0–9) or Eastern Arabic numerals and use them consistently.
+
+## Write, don't just translate
+
+Machine translation is a useful first draft, not a finished product. Have a fluent writer adapt the copy so headlines, calls to action and service names sound natural. Localise the details too: phone formats, dates, currency and opening hours.
+
+Translate the search metadata as well. Each Arabic page needs its own title tag, meta description and image alt text written in Arabic, based on how people actually search in Arabic.
+
+## Forms and inputs
+
+- Labels and placeholder text should follow the page's language and direction.
+- Email addresses, website addresses and phone numbers are entered left to right, so set those fields to `dir="ltr"`.
+- Error messages need translating too — they're easy to forget.
+
+## Test both versions properly
+
+Check every page in both languages, on phones as well as desktops. Common bugs to look for:
+
+- Icons pointing the wrong way.
+- Text overflowing buttons because the Arabic phrase is longer.
+- Carousels and sliders that move in the wrong direction.
+- Punctuation and numbers appearing in the wrong place inside mixed English and Arabic sentences.
+
+## Choosing a team
+
+If bilingual matters for your business, ask agencies to show an Arabic site they've built and to explain how they handle the layout and search setup. Our guide on [how to choose a web development company in Dubai](/blog/how-to-choose-a-web-development-company-in-dubai) covers the other questions worth asking.
+
+Planning a bilingual site? [Tell us about it](/contact) and we'll plan the structure, design and search setup with both languages in mind from the start.

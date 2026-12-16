@@ -3,7 +3,7 @@ import { AppLink } from "@/components/ui/AppLink";
 import { Logo } from "@/components/ui/Logo";
 import { WORDMARK_PATH } from "@/components/ui/logo-paths";
 import { SocialLinks } from "@/components/ui/SocialIcon";
-import { companyNav, mainNav, site } from "@/lib/site";
+import { companyNav, mainNav, officeLabel, offices, site, telHref, whatsappHref } from "@/lib/site";
 
 async function CopyrightYear() {
   "use cache";
@@ -67,17 +67,20 @@ export function Footer() {
                 {site.email}
               </a>
             </li>
-            <li>
-              <a href={site.phone.href} className={linkClass}>
-                {site.phone.display}
-              </a>
-            </li>
-            <li>
-              <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                WhatsApp {site.whatsapp.display}
-              </a>
-            </li>
-            <li className="pt-2 text-sm text-mist/80">{site.location}</li>
+            {offices.map((office) => (
+              <li key={office.phone.digits} className="pt-2">
+                <p className="text-sm text-snow">{officeLabel(office)}</p>
+                <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                  <a href={telHref(office)} className={linkClass}>
+                    {office.phone.display}
+                  </a>
+                  <a href={whatsappHref(office)} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    WhatsApp
+                    <span className="sr-only"> {officeLabel(office)} (opens in a new tab)</span>
+                  </a>
+                </p>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

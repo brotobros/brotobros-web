@@ -5,6 +5,11 @@ export type { PostMeta };
 export type Post = PostMeta & { load: () => Promise<{ default: MDXContent }> };
 
 const loaders: Record<string, Post["load"]> = {
+  "how-to-choose-a-web-development-company-in-dubai": () => import("./how-to-choose-a-web-development-company-in-dubai.mdx"),
+  "technical-seo-checklist-for-a-new-website": () => import("./technical-seo-checklist-for-a-new-website.mdx"),
+  "nextjs-vs-wordpress-for-business-websites": () => import("./nextjs-vs-wordpress-for-business-websites.mdx"),
+  "building-bilingual-arabic-and-english-websites": () => import("./building-bilingual-arabic-and-english-websites.mdx"),
+  "native-vs-cross-platform-mobile-apps": () => import("./native-vs-cross-platform-mobile-apps.mdx"),
   "what-goes-into-the-cost-of-a-business-website": () => import("./what-goes-into-the-cost-of-a-business-website.mdx"),
   "why-automated-testing-pays-for-itself": () => import("./why-automated-testing-pays-for-itself.mdx"),
 };

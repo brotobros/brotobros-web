@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import Orb from "@/components/reactbits/Orb";
 import TextType from "@/components/reactbits/TextType";
+import { WhatsAppPicker } from "@/components/ui/WhatsAppPicker";
 import { contact, site } from "@/lib/site";
 import { HeroCrumbs } from "./HeroCrumbs";
 import { useHeroReveal } from "./useHeroReveal";
@@ -52,15 +53,10 @@ export function ContactHero() {
           >
             {site.email}
           </a>
-          <a
-            href={site.whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-6 py-3.5 font-medium text-void transition-transform hover:-translate-y-0.5"
-          >
+          <WhatsAppPicker className="inline-flex items-center gap-2 rounded-full bg-[#25d366] px-6 py-3.5 font-medium text-void transition-transform hover:-translate-y-0.5">
             <FaWhatsapp className="size-5" aria-hidden="true" />
             WhatsApp us
-          </a>
+          </WhatsAppPicker>
         </div>
       </div>
     </section>

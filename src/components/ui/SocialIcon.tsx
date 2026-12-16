@@ -4,7 +4,6 @@ import {
   FaInstagram,
   FaLinkedinIn,
   FaThreads,
-  FaWhatsapp,
   FaXTwitter,
   FaYoutube,
 } from "react-icons/fa6";
@@ -18,7 +17,6 @@ const icons: Record<SocialKey, IconType> = {
   facebook: FaFacebookF,
   youtube: FaYoutube,
   threads: FaThreads,
-  whatsapp: FaWhatsapp,
 };
 
 export function SocialLinks({ className, size = "md" }: { className?: string; size?: "sm" | "md" }) {

@@ -9,13 +9,13 @@ import { useIntro } from "@/components/providers/IntroProvider";
 import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 import { AppLink } from "@/components/ui/AppLink";
 import { BrandMark, Logo } from "@/components/ui/Logo";
-import { companyNav, mainNav, site, socials, type SocialKey } from "@/lib/site";
+import { WhatsAppPicker } from "@/components/ui/WhatsAppPicker";
+import { companyNav, mainNav, offices, site, socials, telHref, type SocialKey } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const headerSocials: { key: SocialKey; icon: IconType }[] = [
-  { key: "whatsapp", icon: FaWhatsapp },
   { key: "instagram", icon: FaInstagram },
   { key: "facebook", icon: FaFacebookF },
   { key: "x", icon: FaXTwitter },
@@ -154,8 +154,16 @@ export function Header() {
               </nav>
 
               <ul className="hidden items-center gap-4 lg:flex">
+                <li className={cn(!atTop && "hidden")}>
+                  <WhatsAppPicker
+                    label="Chat with Brotobros on WhatsApp"
+                    className="grid size-8 place-items-center text-snow transition-colors duration-300 hover:text-magenta"
+                  >
+                    <FaWhatsapp className="size-4.5" aria-hidden="true" />
+                  </WhatsAppPicker>
+                </li>
                 {headerSocials.map(({ key, icon: Icon }) => (
-                  <li key={key} className={cn(key === "whatsapp" && !atTop && "hidden")}>
+                  <li key={key}>
                     <a
                       href={socialHref(key)}
                       target="_blank"
@@ -271,11 +279,22 @@ export function Header() {
                   <a href={`mailto:${site.email}`} className="block text-snow">
                     {site.email}
                   </a>
-                  <a href={site.phone.href} className="block text-mist">
-                    {site.phone.display}
-                  </a>
+                  {offices.map((office) => (
+                    <a key={office.phone.digits} href={telHref(office)} className="block text-mist">
+                      {office.phone.display}
+                      <span className="text-mist/70"> {office.city}</span>
+                    </a>
+                  ))}
                 </div>
                 <ul className="flex gap-3">
+                  <li>
+                    <WhatsAppPicker
+                      label="Chat with Brotobros on WhatsApp"
+                      className="grid size-10 place-items-center rounded-full border border-white/12 text-snow transition-colors hover:border-transparent hover:bg-brand"
+                    >
+                      <FaWhatsapp className="size-4" aria-hidden="true" />
+                    </WhatsAppPicker>
+                  </li>
                   {headerSocials.map(({ key, icon: Icon }) => (
                     <li key={key}>
                       <a

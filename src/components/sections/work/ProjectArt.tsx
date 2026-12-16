@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 /**
  * Card artwork: a stylised browser window on a project-coloured nebula,
  * with the project's name in its accent gradient. Real screenshots live on the project page.
+ * Type scales with the card (container query units), so it fits wide and narrow cards alike.
  */
 export function ProjectArt({ project, className }: { project: Project; className?: string }) {
   const [from, to] = project.accent;
@@ -15,7 +16,7 @@ export function ProjectArt({ project, className }: { project: Project; className
       aria-hidden="true"
       style={vars}
       className={cn(
-        "relative isolate h-full overflow-hidden rounded-[22px] bg-dusk bg-[radial-gradient(120%_90%_at_15%_0%,color-mix(in_oklab,var(--from)_55%,transparent),transparent_60%),radial-gradient(90%_80%_at_100%_100%,color-mix(in_oklab,var(--to)_45%,transparent),transparent_65%)]",
+        "@container relative isolate h-full overflow-hidden rounded-[22px] bg-dusk bg-[radial-gradient(120%_90%_at_15%_0%,color-mix(in_oklab,var(--from)_55%,transparent),transparent_60%),radial-gradient(90%_80%_at_100%_100%,color-mix(in_oklab,var(--to)_45%,transparent),transparent_65%)]",
         className,
       )}
     >
@@ -41,7 +42,7 @@ export function ProjectArt({ project, className }: { project: Project; className
               <span className="h-2 w-14 rounded-full bg-(--from)/70" />
             </div>
           </div>
-          <p className="bg-linear-to-r from-(--from) to-(--to) bg-clip-text pb-[0.08em] font-display text-[clamp(2.6rem,7.5vw,7rem)] leading-[0.9] font-semibold tracking-[-0.06em] text-balance text-transparent">
+          <p className="bg-linear-to-r from-(--from) to-(--to) bg-clip-text pb-[0.08em] font-display text-[clamp(2.25rem,10.5cqw,7rem)] leading-[0.9] font-semibold tracking-[-0.06em] text-balance text-transparent">
             {project.name}
           </p>
           <div className="space-y-2">

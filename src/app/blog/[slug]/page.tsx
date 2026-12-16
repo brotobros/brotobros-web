@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.description,
       publishedTime: post.date,
       authors: [post.author],
+      images: [{ url: post.cover, width: 1600, height: 1000, alt: post.title }],
     },
   };
 }
@@ -67,7 +68,7 @@ export default async function PostPage({ params }: Props) {
             </div>
           </aside>
 
-          <div className="prose prose-lg max-w-[68ch] prose-invert lg:col-span-8 prose-headings:font-display prose-headings:font-normal prose-headings:tracking-[-0.02em] prose-headings:text-snow prose-h2:mt-14 prose-h2:text-[clamp(1.6rem,2.6vw,2.1rem)] prose-p:text-mist prose-a:text-snow prose-a:decoration-magenta prose-a:underline-offset-4 prose-strong:text-snow prose-li:text-mist prose-li:marker:text-magenta">
+          <div className="prose prose-lg max-w-[68ch] prose-invert lg:col-span-8 prose-headings:font-display prose-headings:font-normal prose-headings:tracking-[-0.02em] prose-headings:text-snow prose-h2:mt-14 prose-h2:text-[clamp(1.6rem,2.6vw,2.1rem)] prose-p:text-mist prose-a:text-snow prose-a:decoration-magenta prose-a:underline-offset-4 prose-strong:text-snow prose-li:text-mist prose-li:marker:text-magenta prose-h3:text-[1.3rem] prose-code:rounded-md prose-code:bg-white/8 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.88em] prose-code:font-normal prose-code:text-snow prose-code:before:content-none prose-code:after:content-none">
             <Content />
           </div>
         </div>
@@ -99,6 +100,8 @@ export default async function PostPage({ params }: Props) {
           headline: post.title,
           description: post.description,
           datePublished: post.date,
+          image: `${site.url}${post.cover}`,
+          articleSection: post.category,
           author: { "@type": "Organization", name: post.author, url: site.url },
           publisher: { "@id": `${site.url}/#organization` },
           mainEntityOfPage: `${site.url}/blog/${post.slug}`,

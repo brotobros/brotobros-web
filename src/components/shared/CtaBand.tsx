@@ -2,7 +2,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import Magnet from "@/components/reactbits/Magnet";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { MARK_PATH } from "@/components/ui/logo-paths";
-import { site } from "@/lib/site";
+import { WhatsAppPicker } from "@/components/ui/WhatsAppPicker";
 
 type CtaBandProps = {
   title?: string;
@@ -39,15 +39,10 @@ export function CtaBand({
                 Build your project
               </CtaButton>
             </Magnet>
-            <a
-              href={site.whatsapp.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 py-2 font-medium text-snow underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
-            >
+            <WhatsAppPicker className="inline-flex items-center gap-2 py-2 font-medium text-snow underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white">
               <FaWhatsapp className="size-5" aria-hidden="true" />
               Chat on WhatsApp
-            </a>
+            </WhatsAppPicker>
           </div>
         </div>
       </div>
